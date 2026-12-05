@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr" data-theme="dark"><head><meta charset="utf-8"><title>BIST Grafik</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="js/local-api.js"></script>
+</head><body>
+<header>
+  <strong class="brand">BIST<span>Grafik</span></strong>
+  <input id="sym" list="list" value="XU100" aria-label="Sembol" spellcheck="false"><datalist id="list"></datalist>
+  <button id="go" class="primary">Getir</button>
+  <div class="quote" aria-live="polite"><b id="qSymbol">—</b><span id="qPrice">—</span><span id="qChange"></span><small id="qBasis"></small></div>
+  <div class="segmented" data-for="per"></div>
+  <select id="per" hidden><option value="5m">5dk</option><option value="15m">15dk</option><option value="1h">1S</option><option value="2h">2S</option><option value="4h">4S</option>
+    <option value="1d" selected>1G</option><option value="1wk">1H</option><option value="1mo">1A</option></select>
+  <span id="msg" role="status"></span>
+  <button id="theme"></button>
+</header>
+<main>
+  <nav id="tools" aria-label="Çizim araçları"></nav>
+  <div class="workspace">
+    <div class="bar">
+      <select id="dList" aria-label="Çizim listesi"></select>
+      <button id="hideAll">Çizimleri gizle</button><button id="clearAll" class="danger" title="Bu hissedeki tüm çizimleri sil">Tümünü temizle</button>
+      <span id="props">
+        <button id="dHide">Gizle</button><button id="dDelete" class="danger">Sil</button><button id="dLevels" hidden>Seviyeler</button>
+        <label>Çizgi <input type="color" id="dColor"></label>
+        <label>Kalınlık <input type="number" id="dWidth" min="1" max="8"></label>
+        <label><input type="checkbox" id="dDashed">Kesikli</label>
+        <label><input type="checkbox" id="dFillOn">Dolgu</label>
+        <input type="color" id="dFill" class="fillColor" aria-label="Dolgu rengi">
+        <label>Saydamlık <input type="range" id="dOpacity" min="0.05" max="0.8" step="0.05"></label>
+        
+        <input type="text" id="dNote" placeholder="Not" maxlength="60">
+      </span>
+    </div>
+    <div class="stage">
+      <div id="charts"></div>
+      <div id="levels" hidden></div>
+      <div id="hint"></div>
+    </div>
+  </div>
+  <aside>
+    <div class="tabs"><button data-tab="scanTab" class="active">Tarama</button><button data-tab="indTab">İndikatörler</button><button data-tab="newsTab">Haberler</button></div>
+    <section id="scanTab">
+      <button id="scanStart" class="primary wide">Taramayı başlat</button>
+      <div id="scanStatus" role="status"></div>
+      <div class="segmented" id="scanFilter"></div>
+      <div id="scanList"></div>
+      <details class="block"><summary>Tarama kuralları</summary>
+        <small><b>Günlük:</b> Fiyat &gt; EMA 8/13/21 ve (EMA8&gt;13&gt;21 ya da son 2 mumda yukarı kesişim); MACD(12,26,9) sinyalin üstünde ve 0'ın üzerinde.<br>
+        <b>15 dk:</b> Fiyat &gt; EMA8 &gt; EMA13 &gt; EMA21 ve fiyat &gt; gün içi VWAP.<br>
+        <b>Güçlü AL:</b> ikisini birden sağlayanlar.</small></details>
+    </section>
+    <section id="indTab" hidden>
+      <div class="block"><h3>Hareketli ortalamalar</h3><div id="maList"></div><button id="addMa" class="wide">+ Ortalama ekle</button></div>
+      <div class="block"><h3>Hacim</h3><div id="volume"></div></div>
+      <div class="block"><h3>Hap MACD</h3><div id="macd"></div></div>
+      <details class="block"><summary>Diğer indikatörler</summary><div id="others"></div></details>
+      <details class="block"><summary>Kendi indikatörün (JavaScript)</summary>
+        <small>c, o, h, l, v dizileri; sma(), ema(), rsi()</small>
+        <textarea id="code" placeholder="return sma(c, 10);"></textarea><button id="run" class="primary">Uygula</button></details>
+      <p class="note">Veriler gecikmelidir; yatırım tavsiyesi değildir.</p>
+    </section>
+    <section id="newsTab" hidden>
+      <div class="row"><select id="newsSymbol" aria-label="Hisse filtresi"></select><button id="newsRefresh">Yenile</button></div>
+      <div class="segmented" data-for="newsType"></div>
+      <select id="newsType" hidden><option value="hepsi">Tümü</option><option value="kap">KAP</option><option value="medya">Medya</option></select>
+      <div id="newsStatus"></div><div id="newsList"></div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="js/main.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.bist.grafik",
+  "appName": "BIST Grafik",
+  "webDir": "www",
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
